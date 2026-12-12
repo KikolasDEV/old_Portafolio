@@ -787,7 +787,7 @@ footer .nav-link:hover {
     z-index: 10;
 }
 
-/* Stack principal de tecnologias (2 lineas x 13) */
+/* Stack principal de tecnologias: frontend, IA, Python, Java y herramientas */
 .technologies .tech-grid {
     display: flex;
     flex-direction: column;
@@ -803,13 +803,17 @@ footer .nav-link:hover {
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
-    gap: 30px;
+    gap: 20px;
     width: 100%;
 }
 
 .technologies .tech-row img {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
+}
+
+.technologies .tech-row .tech-logo-wide {
+    width: clamp(84px, 8vw, 110px);
 }
 
 .icons-wrapper {
@@ -887,7 +891,7 @@ footer .nav-link:hover {
     flex-direction: column;
     justify-content: center;
     gap: 1.5rem;
-    max-height: 500px;
+    max-height: none;
 }
 
 #sobre-mi .image-container {
@@ -1813,12 +1817,12 @@ footer .nav-link:hover {
     }
 
     .technologies .tech-row {
-        gap: 18px;
+        gap: 14px;
     }
 
     .technologies .tech-row img {
-        width: 54px;
-        height: 54px;
+        width: 52px;
+        height: 52px;
     }
 
     #sobre-mi .image-container {
