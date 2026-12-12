@@ -1171,6 +1171,10 @@ footer .nav-link:hover {
     filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.8));
 }
 
+.tech-icon.tech-logo-wide {
+    width: 88px;
+}
+
 /* --- Botón GitHub: alineado con los hero buttons --- */
 
 .btn.project-btn {
