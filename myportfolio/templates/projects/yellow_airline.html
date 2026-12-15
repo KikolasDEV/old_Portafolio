@@ -1,0 +1,100 @@
+{% extends "projects/base.html" %}
+{% load static %}
+{% block title %}Yellow Airline — {% if lang == 'en' %}Engineering case study{% else %}Caso de ingeniería{% endif %} | KikolasDEV{% endblock %}
+{% block description %}{% if lang == 'en' %}How Yellow Airline keeps seat inventory and test payments consistent, from flight search to a confirmed booking.{% else %}Cómo Yellow Airline mantiene la coherencia entre asientos y pagos de prueba, desde la búsqueda hasta la reserva confirmada.{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/case-study.css' %}">{% endblock %}
+{% block content %}
+{% with repo="https://github.com/KikolasDEV/yellow-airline" rev="45a4b151d936e1dd777ee5356d39767a370393e5" %}
+<article class="air-case">
+    <a class="air-back" href="{{ home_url }}#proyectos">← {% if lang == 'en' %}Selected work{% else %}Proyectos seleccionados{% endif %}</a>
+    <header class="air-cover">
+        <div>
+            <p class="air-label">{% if lang == 'en' %}Engineering case study{% else %}Caso de ingeniería{% endif %} / 01</p>
+            <h1>Yellow Airline<span>.</span></h1>
+            <p class="air-intro">{% if lang == 'en' %}Two travellers choose the same seat. Who gets the booking?{% else %}Dos viajeros eligen el mismo asiento. ¿Quién se queda con la reserva?{% endif %}</p>
+            <p>{% if lang == 'en' %}I built a flight booking demo around that question. A traveller can pick a flight, choose seats and download a PDF with a QR code once the server confirms the test payment.{% else %}Desarrollé una demo de reserva de vuelos en torno a esa pregunta. El viajero puede elegir un vuelo, seleccionar asientos y descargar un PDF con QR cuando el servidor confirma el pago de prueba.{% endif %}</p>
+            <div class="air-links">
+                <a class="air-demo" href="https://yellow-airline-next.vercel.app/">{% if lang == 'en' %}Explore the demo{% else %}Explorar la demo{% endif %} ↗</a>
+                <a href="{{ repo }}/tree/{{ rev }}">{% if lang == 'en' %}Source code{% else %}Código fuente{% endif %} ↗</a>
+            </div>
+        </div>
+        <figure class="air-figure">
+            <img src="{% static 'images/proyectos/yellow-airline.webp' %}" width="1249" height="861" alt="{% if lang == 'en' %}Yellow Airline homepage with origin, destination and departure date filters{% else %}Portada de Yellow Airline con filtros de origen, destino y fecha de salida{% endif %}">
+            <figcaption>01 / {% if lang == 'en' %}Flight search{% else %}Búsqueda de vuelos{% endif %}</figcaption>
+        </figure>
+    </header>
+
+    <nav class="air-contents" aria-label="{% if lang == 'en' %}Case study contents{% else %}Índice del caso{% endif %}">
+        <a href="#producto">01 / {% if lang == 'en' %}Product{% else %}Producto{% endif %}</a>
+        <a href="#arquitectura">02 / {% if lang == 'en' %}Architecture{% else %}Arquitectura{% endif %}</a>
+        <a href="#pruebas">03 / {% if lang == 'en' %}Tests{% else %}Pruebas{% endif %}</a>
+        <a href="#metodo">04 / {% if lang == 'en' %}Method{% else %}Método{% endif %}</a>
+    </nav>
+    <section id="producto" class="air-section">
+        <div><p class="air-label">01 / {% if lang == 'en' %}Product{% else %}Producto{% endif %}</p>
+            <h2>{% if lang == 'en' %}From search to seat.{% else %}Del buscador al asiento.{% endif %}</h2></div>
+        <div>
+            <p>{% if lang == 'en' %}Visitors can compare one-way flights by date, price and availability. Signed-in travellers add adults, children or infants, choose seats and review the total before checkout. Confirmed trips appear in their account in Spanish or English.{% else %}Cualquiera puede comparar vuelos de ida por fecha, precio y disponibilidad. Tras iniciar sesión, el viajero añade adultos, niños o bebés, elige asientos y revisa el total antes de pagar. Las reservas confirmadas aparecen en su cuenta, en español o en inglés.{% endif %}</p>
+            <figure class="air-figure air-inventory">
+                <a href="{% static 'images/proyectos/yellow-airline-inventory.webp' %}"><img loading="lazy" src="{% static 'images/proyectos/yellow-airline-inventory.webp' %}" width="1185" height="1379" alt="{% if lang == 'en' %}Open full screenshot of the demo inventory, showing departure times, available seats and fares{% else %}Abrir captura completa del inventario de la demo con horarios, plazas y precios{% endif %}"></a>
+                <figcaption>02 / {% if lang == 'en' %}Public inventory · demo screenshot{% else %}Inventario público · captura de la demo{% endif %}</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section id="arquitectura" class="air-section">
+        <div><p class="air-label">02 / {% if lang == 'en' %}Architecture{% else %}Arquitectura{% endif %}</p>
+            <h2>{% if lang == 'en' %}One seat, one booking.{% else %}Un asiento, una reserva.{% endif %}</h2></div>
+        <div>
+            <p>{% if lang == 'en' %}The original React/Vite client and Express API became one modular Next.js application on Vercel. The React interface and TypeScript API now share an origin; Prisma connects the booking and payment modules to PostgreSQL.{% else %}El cliente React/Vite y la API Express originales dieron paso a una aplicación modular de Next.js en Vercel. La interfaz React y la API TypeScript comparten origen; Prisma conecta los módulos de reservas y pagos con PostgreSQL.{% endif %}</p>
+            <ol class="air-decisions">
+                <li><h3>{% if lang == 'en' %}Hold the seat before checkout{% else %}Retener el asiento antes del pago{% endif %}</h3>
+                    <p>{% if lang == 'en' %}A transaction locks the flight row and checks capacity. A unique constraint on flight and seat prevents competing orders from claiming the same place.{% else %}Una transacción bloquea la fila del vuelo y comprueba la capacidad. Una restricción de unicidad por vuelo y asiento impide que dos pedidos ocupen la misma plaza.{% endif %}</p></li>
+                <li><h3>{% if lang == 'en' %}Make a retry safe{% else %}Permitir reintentos sin duplicados{% endif %}</h3>
+                    <p>{% if lang == 'en' %}The server saves the order and its price in cents before calling Stripe. Retrying uses the same order-specific idempotency key, even if the first response never arrives.{% else %}El servidor guarda el pedido y su importe en céntimos antes de llamar a Stripe. Si la primera respuesta se pierde, el reintento usa la misma clave de idempotencia asociada al pedido.{% endif %}</p></li>
+                <li><h3>{% if lang == 'en' %}Verify before issuing a booking{% else %}Verificar antes de confirmar{% endif %}</h3>
+                    <p>{% if lang == 'en' %}A return URL proves nothing about payment. The server verifies signed webhook events and checks the amount against the order. Ambiguous cases stay under review; a local timeout alone never releases a seat.{% else %}La URL de retorno no acredita el pago. El servidor verifica la firma del webhook y contrasta el importe con el pedido. Los casos ambiguos quedan en revisión; un timeout local no basta para liberar la plaza.{% endif %}</p></li>
+            </ol>
+            <p>{% if lang == 'en' %}Authentication uses bcrypt password hashes and a JWT in an HttpOnly cookie. The purchase endpoint also checks ownership: knowing an order ID does not entitle another account to read it.{% else %}La autenticación utiliza contraseñas protegidas con bcrypt y un JWT en una cookie HttpOnly. El servidor también comprueba quién es el propietario: conocer el identificador de un pedido no da acceso a otra cuenta.{% endif %}</p>
+            <div class="air-links">
+                <a href="{{ repo }}/blob/{{ rev }}/docs/arquitectura.md">{% if lang == 'en' %}Architecture{% else %}Arquitectura{% endif %} ↗</a>
+                <a href="{{ repo }}/blob/{{ rev }}/web/prisma/schema.prisma">{% if lang == 'en' %}Data model{% else %}Modelo de datos{% endif %} ↗</a>
+                <a href="{{ repo }}/blob/{{ rev }}/docs/historial-proyecto.md">{% if lang == 'en' %}Project history{% else %}Evolución técnica{% endif %} ↗</a>
+                <a href="{{ repo }}/blob/{{ rev }}/web/tests/integration/checkout.test.ts">{% if lang == 'en' %}Concurrency and ownership tests{% else %}Pruebas de concurrencia y propiedad{% endif %} ↗</a>
+                <a href="{{ repo }}/blob/{{ rev }}/web/src/modules/payments/payments.service.ts">Stripe ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pruebas" class="air-section">
+        <div><p class="air-label">03 / {% if lang == 'en' %}Evidence{% else %}Evidencias{% endif %}</p>
+            <h2>{% if lang == 'en' %}What the tests prove.{% else %}Qué prueban los tests.{% endif %}</h2></div>
+        <div>
+            <p class="air-intro">{% if lang == 'en' %}69 documented tests{% else %}69 pruebas documentadas{% endif %}</p>
+            <dl class="air-counts">
+                <div><dt>{% if lang == 'en' %}Unit{% else %}Unitarias{% endif %}</dt><dd>21</dd></div>
+                <div><dt>{% if lang == 'en' %}Integration{% else %}Integración{% endif %}</dt><dd>32</dd></div>
+                <div><dt>E2E</dt><dd>16</dd></div>
+            </dl>
+            <p>{% if lang == 'en' %}Vitest covers prices, passengers and seat rules. Integration tests exercise real PostgreSQL locks against an isolated database, with Stripe simulated. Playwright intercepts API calls in browser journeys; separate HTTP checks hit real handlers.{% else %}Vitest cubre precios, pasajeros y reglas de asientos. Las pruebas de integración ejercitan bloqueos reales en un PostgreSQL aislado, con Stripe simulado. Playwright intercepta las API en los recorridos de navegador; otras pruebas HTTP sí llaman a los handlers reales.{% endif %}</p>
+            <p>{% if lang == 'en' %}These checks do not establish that Stripe delivered a live webhook. Browsing the demo validates the public inventory, not authenticated checkout. No real charges are made and the PDF is not a valid travel ticket.{% else %}Estas pruebas no acreditan una entrega real del webhook de Stripe. Navegar por la demo permite comprobar el inventario público, no el pago autenticado. No se realizan cargos reales ni se emiten billetes válidos para viajar.{% endif %}</p>
+            <div class="air-links">
+                <a href="{{ repo }}/blob/{{ rev }}/.github/workflows/ci.yml">{% if lang == 'en' %}Build and CI workflow{% else %}Build y flujo de CI{% endif %} ↗</a>
+                <a href="{{ repo }}/blob/{{ rev }}/docs/testing.md">{% if lang == 'en' %}Test scope{% else %}Alcance de las pruebas{% endif %} ↗</a>
+                <a href="{{ repo }}/actions/runs/48972211095">{% if lang == 'en' %}Reference CI run{% else %}CI de referencia{% endif %} ↗</a>
+                <a href="{{ repo }}/actions/runs/48974265422">CI · 45a4b15 ↗</a>
+            </div>
+        </div>
+    </section>
+    <section id="metodo" class="air-section">
+        <div><p class="air-label">04 / {% if lang == 'en' %}Working method{% else %}Método de trabajo{% endif %}</p>
+            <h2>{% if lang == 'en' %}Where AI fits.{% else %}El papel de la IA.{% endif %}</h2></div>
+        <div><p>{% if lang == 'en' %}I use AI as a development aid. I take responsibility for the design and review, and judge a proposal by what happens when two orders compete for one seat or the same payment event arrives twice. The repository and CI runs make those decisions inspectable.{% else %}Uso la IA como apoyo al desarrollo. Me responsabilizo del diseño y la revisión, y evalúo cada propuesta por lo que ocurre cuando dos pedidos compiten por una plaza o llega dos veces el mismo evento de pago. El repositorio y las ejecuciones de CI permiten contrastar esas decisiones.{% endif %}</p>
+            <p>{% if lang == 'en' %}A pull request workflow is configured to request a security review from Claude. Its configuration documents where the assistant participates; the database tests provide the evidence about concurrent orders.{% else %}Un flujo de pull requests está configurado para solicitar a Claude una revisión de seguridad. Su configuración documenta dónde interviene el asistente; la evidencia sobre pedidos concurrentes la aportan las pruebas de base de datos.{% endif %}</p>
+            <div class="air-links"><a href="{{ repo }}/blob/{{ rev }}/.github/workflows/security.yml">{% if lang == 'en' %}Claude review workflow{% else %}Flujo de revisión con Claude{% endif %} ↗</a><a href="{{ repo }}/blob/{{ rev }}/docs/logica-negocio.md">{% if lang == 'en' %}Booking and payment rules{% else %}Reglas de reserva y pago{% endif %} ↗</a></div>
+        </div>
+    </section>
+    <div class="air-contents"><a href="{{ home_url }}#contacto">{% if lang == 'en' %}Contact Kiko{% else %}Contactar con Kiko{% endif %} →</a><a href="{% if lang == 'en' %}{% static 'CV_Maestro_EN.pdf' %}{% else %}{% static 'CV_Maestro.pdf' %}{% endif %}" download>{% if lang == 'en' %}Download CV{% else %}Descargar CV{% endif %} ↓</a></div>
+</article>
+{% endwith %}
+{% endblock %}

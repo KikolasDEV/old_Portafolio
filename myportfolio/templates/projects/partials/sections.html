@@ -1,0 +1,111 @@
+{% load static %}
+<section id="experiencia" class="dossier-section" aria-labelledby="experience-title">
+    <div class="container dossier-spread">
+        <header>
+            <p class="eyebrow">2024 — 2025</p>
+            <h2 id="experience-title" class="section-title">{% if lang == 'en' %}Experience{% else %}Experiencia{% endif %}</h2>
+        </header>
+        <div class="dossier-jobs">
+            <article>
+                <p class="eyebrow">{% if lang == 'en' %}Sep 2024 — Dec 2025{% else %}Sep 2024 — Dic 2025{% endif %}</p>
+                <h3>DYPAI</h3>
+                <strong>Full Stack Developer</strong>
+                <p>{% if lang == 'en' %}I built and maintained React interfaces, using GPT and v0 to explore designs. On the backend I developed REST endpoints with Flask and FastAPI, stored data in MongoDB and integrated image storage with AWS S3.{% else %}Desarrollé y mantuve interfaces en React, con apoyo de GPT y v0 para explorar diseños. En el backend creé rutas REST con Flask y FastAPI, trabajé con MongoDB e integré el almacenamiento de imágenes en AWS S3.{% endif %}</p>
+                <p>{% if lang == 'en' %}I coordinated tasks in Notion and managed changes with GitHub and Fork.{% else %}Coordiné tareas en Notion y gestioné los cambios de código con GitHub y Fork.{% endif %}</p>
+            </article>
+            <article>
+                <p class="eyebrow">{% if lang == 'en' %}Apr — Jun 2024{% else %}Abr — Jun 2024{% endif %}</p>
+                <h3>Abaco Developments</h3>
+                <strong>{% if lang == 'en' %}Software Development Intern{% else %}Desarrollador de software · Prácticas FCT{% endif %}</strong>
+                <p>{% if lang == 'en' %}I worked with the development team on a software project using Python and FlySpeed SQL.{% else %}Colaboré con el equipo de desarrollo en un proyecto de software con Python y FlySpeed SQL.{% endif %}</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% include "projects/partials/project-archive.html" %}
+
+<section id="conocimientos-timeline" class="dossier-section" aria-labelledby="skills-title">
+    <div class="container">
+        <p class="eyebrow">{% if lang == 'en' %}Tools &amp; practice{% else %}Herramientas y método{% endif %}</p>
+        <h2 id="skills-title" class="section-title">{% if lang == 'en' %}Technical skills{% else %}Competencias técnicas{% endif %}</h2>
+        <dl class="dossier-skills">
+            <div><dt>Frontend</dt><dd>JavaScript · TypeScript · React · Next.js · Angular · HTML / CSS · Tailwind CSS</dd></div>
+            <div><dt>Backend</dt><dd>Node.js · Java / Spring Boot · Python · Django · Flask / FastAPI · REST</dd></div>
+            <div><dt>{% if lang == 'en' %}Databases{% else %}Bases de datos{% endif %}</dt><dd>PostgreSQL · MySQL · MongoDB · Prisma · SQLAlchemy</dd></div>
+            <div><dt>{% if lang == 'en' %}Testing &amp; integration{% else %}Pruebas e integración{% endif %}</dt><dd>Vitest · Playwright · Git / GitHub · GitHub Actions</dd></div>
+            <div><dt>{% if lang == 'en' %}Cloud &amp; deployment{% else %}Cloud y despliegue{% endif %}</dt><dd>AWS S3 · Docker · Vercel</dd></div>
+            <div><dt>{% if lang == 'en' %}AI-assisted development{% else %}Desarrollo con IA{% endif %}</dt><dd>Claude Code · OpenCode · GitHub Copilot · GPT · Gemini · v0 · Spec-Driven Development (SDD)</dd></div>
+        </dl>
+        <p class="dossier-method">{% if lang == 'en' %}When I work with AI, I start by writing down what success looks like. I use agents for bounded tasks, MCP servers to consult sources, and skills for repeatable workflows. I review the resulting changes against the specification and run the tests myself.{% else %}Cuando trabajo con IA, primero escribo qué debe cumplir el resultado. Uso agentes para tareas concretas, servidores MCP para consultar fuentes y skills para flujos repetibles. Después reviso los cambios frente a la especificación y ejecuto las pruebas.{% endif %}</p>
+    </div>
+</section>
+
+<section id="sobre-mi" class="dossier-section dossier-profile" aria-labelledby="about-title">
+    <div class="container dossier-spread">
+        <div>
+            <p class="eyebrow">{% if lang == 'en' %}ABOUT ME{% else %}SOBRE MÍ{% endif %} · Jerez de la Frontera</p>
+            <h2 class="section-title" id="about-title">{% if lang == 'en' %}From stage to screen{% else %}De la escena a la pantalla{% endif %}</h2>
+            <img class="dossier-portrait" src="{% static 'images/kiko-about.webp' %}" width="1100" height="732" loading="lazy" alt="{% if lang == 'en' %}Portrait of Kiko Amarillo{% else %}Retrato de Kiko Amarillo{% endif %}">
+            <p>{% if lang == 'en' %}I'm Kiko. Before writing software, I studied Dramatic Arts in Seville. These days my creative work takes the form of web interfaces, backed by over a year of full stack development at DYPAI.{% else %}Soy Kiko. Antes de dedicarme al software estudié Arte Dramático en Sevilla. Hoy mi trabajo creativo toma forma en las interfaces web, con más de un año de experiencia en desarrollo full stack en DYPAI.{% endif %}</p>
+            <aside class="learning-card"><strong>{% if lang == 'en' %}Currently exploring{% else %}Ahora estoy explorando{% endif %}</strong><p>{% if lang == 'en' %}Outside web development, I'm learning to build games with Unity and Unreal Engine.{% else %}Además del desarrollo web, estoy aprendiendo a crear videojuegos con Unity y Unreal Engine.{% endif %}</p></aside>
+        </div>
+        <div class="dossier-studies">
+            <h3>{% if lang == 'en' %}Education &amp; training{% else %}Formación{% endif %}</h3>
+            <dl>
+                <div><dt>2026</dt><dd><strong>{% if lang == 'en' %}Master’s Program in AI Software Development{% else %}Máster en Desarrollo con IA{% endif %}</strong>BIG School</dd></div>
+                <div><dt>2025–26</dt><dd><strong>{% if lang == 'en' %}Higher Technician Diploma in Web Application Development (DAW){% else %}CFGS en Desarrollo de Aplicaciones Web (DAW){% endif %}</strong>Ilerna Online</dd></div>
+                <div><dt>2022–24</dt><dd><strong>{% if lang == 'en' %}Higher Technician Diploma in Multiplatform Application Development (DAM){% else %}CFGS en Desarrollo de Aplicaciones Multiplataforma (DAM){% endif %}</strong>IES Vista Alegre</dd></div>
+                <div><dt>2015–19</dt><dd><strong>{% if lang == 'en' %}Degree in Dramatic Arts{% else %}Grado en Arte Dramático{% endif %}</strong>E.S.A.D. de Sevilla</dd></div>
+            </dl>
+            <details><summary>{% if lang == 'en' %}Additional training{% else %}Formación complementaria{% endif %}</summary>
+                <ul>
+                    <li>{% if lang == 'en' %}Data Processing with Java{% else %}Procesamiento de Datos con Java{% endif %} · IPARTEK / SEPE, 2025</li>
+                    <li>The Ultimate MySQL Bootcamp · Ultimate Docker · Udemy, 2025</li>
+                    <li>Python and Django FullStack Developer Bootcamp · The Complete Python Pro Bootcamp · Udemy, 2024</li>
+                </ul>
+            </details>
+            <p>{% if lang == 'en' %}Native Spanish · Advanced English<br>Available to start immediately · Open to relocation<br>On-site or hybrid · Category B driving licence{% else %}Español nativo · Inglés avanzado<br>Incorporación inmediata · Movilidad geográfica<br>Presencial o híbrido · Permiso de conducir B{% endif %}</p>
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="dossier-section" aria-labelledby="contact-title">
+    <div class="container dossier-spread">
+        <div class="dossier-address">
+            <p class="eyebrow">{% if lang == 'en' %}Contact{% else %}Contacto{% endif %}</p>
+            <h2 id="contact-title" class="section-title">{% if lang == 'en' %}Let’s talk{% else %}Hablemos{% endif %}</h2>
+            <p>{% if lang == 'en' %}Looking for someone to join your development team? I’d love to hear what you’re building.{% else %}¿Buscas a alguien para tu equipo de desarrollo? Me gustaría conocer el proyecto en el que estáis trabajando.{% endif %}</p>
+            <a class="dossier-email" href="mailto:kikoamarillo94@gmail.com">kikoamarillo94@gmail.com</a>
+            <button type="button" class="button button-secondary" data-copy-email="kikoamarillo94@gmail.com" hidden>{% if lang == 'en' %}Copy email address{% else %}Copiar correo{% endif %}</button>
+            <span data-copy-status aria-live="polite"></span>
+            <div class="dossier-links">
+                <a href="https://github.com/KikolasDEV">GitHub</a>
+                <a href="https://www.linkedin.com/in/kikoamarillo/">LinkedIn</a>
+                {% if lang == 'en' %}<a href="{% static 'CV_Maestro_EN.pdf' %}" download="CV_Maestro_EN.pdf">Download CV (PDF)</a>{% else %}<a href="{% static 'CV_Maestro.pdf' %}" download="CV_Maestro.pdf">Descargar CV (PDF)</a>{% endif %}
+            </div>
+        </div>
+        <form class="dossier-form" method="post" action="{{ home_url }}#contacto">
+            {% csrf_token %}
+            <h3>{% if lang == 'en' %}Send a message{% else %}Envíame un mensaje{% endif %}</h3>
+            <p>{% if lang == 'en' %}All fields are required.{% else %}Todos los campos son obligatorios.{% endif %}</p>
+            {% for message in messages %}<p role="status" class="dossier-notice" tabindex="-1">{{ message }}</p>{% endfor %}
+            {% if form.errors %}
+                <div role="alert" class="dossier-notice" tabindex="-1">
+                    {% if form.non_field_errors %}{{ form.non_field_errors }}{% else %}
+                        <strong>{% if lang == 'en' %}Please check these fields:{% else %}Revisa estos campos:{% endif %}</strong>
+                        <ul>{% for field in form %}{% if field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}</a></li>{% endif %}{% endfor %}</ul>
+                    {% endif %}
+                </div>
+            {% endif %}
+            <div class="dossier-fields">
+                {% for field in form %}
+                    <div class="dossier-field{% if field.name == 'asunto' or field.name == 'mensaje' %} dossier-wide{% endif %}">
+                        {{ field.label_tag }}{{ field }}{% if field.errors %}<div id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="button">{% if lang == 'en' %}Send message{% else %}Enviar mensaje{% endif %} <span aria-hidden="true">↗</span></button>
+        </form>
+    </div>
+</section>

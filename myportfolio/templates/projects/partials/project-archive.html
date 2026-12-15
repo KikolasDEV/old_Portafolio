@@ -1,0 +1,28 @@
+<section id="archivo" class="dossier-section dossier-archive" aria-labelledby="archive-title">
+    <div class="container">
+        <p class="eyebrow">{% if lang == 'en' %}Code index · 04 repositories{% else %}Índice de código · 04 repositorios{% endif %}</p>
+        <h2 class="section-title" id="archive-title">{% if lang == 'en' %}Project archive{% else %}Archivo de proyectos{% endif %}</h2>
+        <ol class="dossier-index">
+            <li class="archive-project">
+                <h3><a href="https://github.com/KikolasDEV/recetas-prueba-tecnica">Recetas <span aria-hidden="true">↗</span></a></h3>
+                <p>{% if lang == 'en' %}A technical exercise in recipe management, with separate layers for validation, business logic and storage.{% else %}Prueba técnica de gestión de recetas, con validación, lógica de negocio y persistencia organizadas por capas.{% endif %}</p>
+                <small>Java · Spring · SQLite</small>
+            </li>
+            <li class="archive-project">
+                <h3><a href="https://github.com/KikolasDEV/blog-capstone-project">Personal Blog <span aria-hidden="true">↗</span></a></h3>
+                <p>{% if lang == 'en' %}A blog with user accounts and role-based permissions for managing posts.{% else %}Un blog con cuentas de usuario y permisos por rol para gestionar las entradas.{% endif %}</p>
+                <small>Python · Flask · SQLite</small>
+            </li>
+            <li class="archive-project">
+                <h3><a href="https://github.com/KikolasDEV/PasswordManager">Password Manager <span aria-hidden="true">↗</span></a></h3>
+                <p>{% if lang == 'en' %}A desktop exercise exploring forms and local file storage through a password manager.{% else %}Ejercicio de escritorio para practicar con formularios y ficheros locales a través de un gestor de contraseñas.{% endif %}</p>
+                <small>Python · Tkinter · JSON</small>
+            </li>
+            <li class="archive-project">
+                <h3><a href="https://github.com/KikolasDEV/java-2901">Java Collection <span aria-hidden="true">↗</span></a></h3>
+                <p>{% if lang == 'en' %}Exercises from my IPARTEK course, from Java collections to MVC applications and REST endpoints.{% else %}Colección formativa de IPARTEK: de las colecciones en Java a las aplicaciones MVC y las rutas REST.{% endif %}</p>
+                <small>Java · Spring · HTML / CSS / JS</small>
+            </li>
+        </ol>
+    </div>
+</section>

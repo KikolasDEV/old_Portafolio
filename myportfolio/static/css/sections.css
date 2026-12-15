@@ -1,0 +1,118 @@
+.dossier-section {
+    padding-block: clamp(3.75rem, 8vw, 8rem);
+    border-block-start: 1px solid var(--border);
+    scroll-margin-top: var(--anchor-offset, 5.5rem);
+    color: var(--text);
+}
+.dossier-section .eyebrow { margin: 0 0 1rem; }
+.dossier-section .section-title { margin: 0 0 clamp(1.75rem, 4vw, 3.5rem); }
+.dossier-section h3 { margin: 0; line-height: 1.15; }
+.dossier-section p:not(.eyebrow) { max-width: 62ch; line-height: 1.65; }
+.dossier-section a { text-underline-offset: .22em; }
+.dossier-section :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.dossier-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(2rem, 7vw, 8rem);
+}
+.dossier-jobs article { padding: 1.5rem 0 .75rem; border-top: 1px solid var(--border); }
+.dossier-jobs article:first-child { border-top: 3px solid var(--accent); }
+.dossier-jobs h3 { font-size: clamp(1.8rem, 4vw, 3.25rem); letter-spacing: -.045em; }
+.dossier-jobs strong { display: block; margin-top: .5rem; }
+.dossier-jobs article p:last-child,
+.dossier-index p,
+.dossier-skills dd,
+.dossier-studies dd { color: var(--secondary); }
+
+.dossier-archive, .dossier-profile { background: var(--surface); }
+.dossier-index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: repository;
+    border-bottom: 1px solid var(--border);
+}
+.dossier-index .archive-project {
+    counter-increment: repository;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .7fr);
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+}
+.dossier-index .archive-project::before {
+    content: counter(repository, decimal-leading-zero);
+    font: .8rem/1.5 monospace;
+    color: var(--secondary);
+}
+.dossier-index h3 { font-size: clamp(1.2rem, 2.2vw, 1.9rem); }
+.dossier-index a { color: inherit; }
+.dossier-index a span { font-size: .65em; vertical-align: super; }
+.dossier-index small { font-size: .85rem; text-align: end; }
+.dossier-index p { margin: 0; }
+.dossier-skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+    margin: 0;
+}
+.dossier-skills div { padding-top: 1rem; border-top: 1px solid var(--border); }
+.dossier-skills dt { font-weight: 650; font-size: 1.22rem; }
+.dossier-skills dd { margin: .75rem 0 0; line-height: 1.7; }
+.dossier-portrait { display: block; width: 100%; height: auto; margin-block-end: clamp(1.25rem, 2.5vw, 2rem); }
+.dossier-profile .dossier-spread > div:first-child > p:not(.eyebrow) { margin-block-start: .25rem; }
+.dossier-profile .learning-card { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.dossier-profile .learning-card p { margin: .25rem 0 0; }
+.dossier-studies h3, .dossier-form h3 { font-size: clamp(1.45rem, 3vw, 2.45rem); }
+.dossier-studies dl { margin-block: 1.5rem 0; }
+.dossier-studies dl > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+}
+.dossier-studies dt { font-variant-numeric: tabular-nums; }
+.dossier-studies dd { margin: 0; }
+.dossier-studies dd strong { display: block; margin-bottom: .3rem; color: var(--text); }
+.dossier-studies details { border-block: 1px solid var(--border); padding-block: 1rem; }
+.dossier-studies summary { cursor: pointer; font-weight: 650; }
+.dossier-studies li { margin-block: .5rem; }
+.dossier-email { display: block; width: fit-content; margin-block: 2rem .75rem; overflow-wrap: anywhere; font-weight: 650; }
+.dossier-address [hidden] { display: none; }
+.dossier-address [data-copy-status] { display: block; }
+.dossier-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+.dossier-form { min-width: 0; padding-top: 1.5rem; border-top: 3px solid var(--accent); }
+.dossier-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.dossier-field label { display: block; font-weight: 650; margin-bottom: .4rem; }
+.dossier-field input, .dossier-field textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: .8rem;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+.dossier-field textarea { resize: vertical; }
+.dossier-wide { grid-column: 1 / -1; }
+.dossier-method { border-inline-start: 3px solid var(--accent); margin-top: 2rem; padding-inline-start: 1.2rem; }
+.dossier-notice[role="alert"] { border-color: var(--error); }
+.dossier-notice[role="status"] { border-color: var(--success); }
+.dossier-notice { padding: .8rem 1rem; background: var(--surface); border-left: 3px solid var(--text); }
+.dossier-form .errorlist { margin: .5rem 0; padding-inline-start: 1.25rem; }
+
+@media (max-width: 56rem) {
+    .dossier-spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; }
+    .dossier-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dossier-index .archive-project { grid-template-columns: 2rem 1fr 1.5fr; row-gap: .5rem; }
+    .dossier-index small { grid-column: 3; text-align: start; }
+}
+@media (max-width: 42rem) {
+    .dossier-spread, .dossier-fields, .dossier-skills { grid-template-columns: minmax(0, 1fr); }
+    .dossier-skills { gap: 1.25rem; }
+    .dossier-index .archive-project { grid-template-columns: 1.5rem 1fr; column-gap: .75rem; }
+    .dossier-index p, .dossier-index small { grid-column: 2; }
+    .dossier-spread header .section-title { margin-bottom: 0; }
+}
