@@ -24,7 +24,6 @@
         <figcaption><span>Fig. 01</span><span>Jerez de la Frontera, ES</span></figcaption>
     </figure>
     <div class="profile-index">
-        <span class="availability"><i aria-hidden="true"></i>{% if lang == 'en' %}Available for work{% else %}Disponible para trabajar{% endif %}</span>
         <span>{% if lang == 'en' %}Based in Jerez, Spain{% else %}Jerez de la Frontera, España{% endif %}</span>
         <span class="profile-tech" aria-label="{% if lang == 'en' %}Selected technologies{% else %}Tecnologías destacadas{% endif %}">
             <span class="profile-tech-item"><img src="{% static 'images/tecnologias/typescript.svg' %}" width="16" height="16" alt="">TypeScript</span>
@@ -35,7 +34,7 @@
 </section>
 <section id="proyectos" class="featured" aria-labelledby="featured-title">
     <div class="container">
-        <div class="chapter-heading"><p class="eyebrow"><span class="chapter-number">01</span> / {% if lang == 'en' %}Selected work{% else %}Proyecto destacado{% endif %}</p><span class="folio" aria-hidden="true">KA / YA</span></div>
+        <div class="chapter-heading"><p class="eyebrow"><span class="chapter-number">01</span> / {% if lang == 'en' %}Personal project · Selected work{% else %}Proyecto personal · Proyecto destacado{% endif %}</p><span class="folio" aria-hidden="true">KA / YA</span></div>
         <article class="feature-layout">
             <div class="feature-copy">
                 <h2 class="section-title" id="featured-title">Yellow Airline<span>.</span></h2>

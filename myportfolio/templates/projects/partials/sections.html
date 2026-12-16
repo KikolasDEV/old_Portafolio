@@ -48,9 +48,9 @@
             <h2 class="section-title" id="about-title">{% if lang == 'en' %}From stage to screen{% else %}De la escena a la pantalla{% endif %}</h2>
             <img class="dossier-portrait" src="{% static 'images/kiko-about.webp' %}" width="1100" height="732" loading="lazy" alt="{% if lang == 'en' %}Portrait of Kiko Amarillo{% else %}Retrato de Kiko Amarillo{% endif %}">
             <p>{% if lang == 'en' %}I'm Kiko. Before writing software, I studied Dramatic Arts in Seville. These days my creative work takes the form of web interfaces, backed by over a year of full stack development at DYPAI.{% else %}Soy Kiko. Antes de dedicarme al software estudié Arte Dramático en Sevilla. Hoy mi trabajo creativo toma forma en las interfaces web, con más de un año de experiencia en desarrollo full stack en DYPAI.{% endif %}</p>
-            <aside class="learning-card"><strong>{% if lang == 'en' %}Currently exploring{% else %}Ahora estoy explorando{% endif %}</strong><p>{% if lang == 'en' %}Outside web development, I'm learning to build games with Unity and Unreal Engine.{% else %}Además del desarrollo web, estoy aprendiendo a crear videojuegos con Unity y Unreal Engine.{% endif %}</p></aside>
+            <aside class="learning-card"><strong>{% if lang == 'en' %}Currently exploring{% else %}Ahora estoy explorando{% endif %}</strong><p>{% if lang == 'en' %}I continue working in web development and AI-assisted software engineering. I'm also learning to build games with Unity and Unreal Engine.{% else %}Sigo trabajando en desarrollo web y desarrollo de software asistido por IA. Además, estoy aprendiendo a crear videojuegos con Unity y Unreal Engine.{% endif %}</p></aside>
         </div>
-        <div class="dossier-studies">
+        <div id="formacion" class="dossier-studies">
             <h3>{% if lang == 'en' %}Education &amp; training{% else %}Formación{% endif %}</h3>
             <dl>
                 <div><dt>2026</dt><dd><strong>{% if lang == 'en' %}Master’s Program in AI Software Development{% else %}Máster en Desarrollo con IA{% endif %}</strong>BIG School</dd></div>
@@ -62,10 +62,10 @@
                 <ul>
                     <li>{% if lang == 'en' %}Data Processing with Java{% else %}Procesamiento de Datos con Java{% endif %} · IPARTEK / SEPE, 2025</li>
                     <li>The Ultimate MySQL Bootcamp · Ultimate Docker · Udemy, 2025</li>
-                    <li>Python and Django FullStack Developer Bootcamp · The Complete Python Pro Bootcamp · Udemy, 2024</li>
+                    <li>Python and Django FullStack Developer Bootcamp · Udemy, 2024</li>
+                    <li>The Complete Python Pro Bootcamp · Udemy, 2024</li>
                 </ul>
             </details>
-            <p>{% if lang == 'en' %}Native Spanish · Advanced English<br>Available to start immediately · Open to relocation<br>On-site or hybrid · Category B driving licence{% else %}Español nativo · Inglés avanzado<br>Incorporación inmediata · Movilidad geográfica<br>Presencial o híbrido · Permiso de conducir B{% endif %}</p>
         </div>
     </div>
 </section>
