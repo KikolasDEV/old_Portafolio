@@ -134,6 +134,8 @@ button:disabled { opacity: .65; cursor: default; }
 .plate-tab { position: absolute; bottom: 0; left: 0; padding: .45rem .8rem; color: #201b12; background: var(--signal); font: .75rem var(--mono); }
 .profile-plate figcaption, .feature-plate figcaption { display: flex; justify-content: space-between; gap: .5rem; color: var(--muted); margin-top: .65rem; }
 .profile-index { grid-area: index; margin-top: clamp(1.8rem, 3.5vw, 3.5rem); padding: 1.15rem 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; justify-content: space-between; color: var(--muted); font: .78rem/1.5 var(--mono); }
+.availability { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); white-space: nowrap; }
+.availability::before { content: ""; width: .5rem; height: .5rem; flex: 0 0 auto; border-radius: 50%; background: var(--accent); }
 .profile-tech { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .profile-tech-item { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 .profile-tech-item img { width: 1rem; height: 1rem; object-fit: contain; }

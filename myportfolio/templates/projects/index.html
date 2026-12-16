@@ -9,7 +9,7 @@
     </div>
     <div class="profile-copy">
         <h2>Full Stack Developer</h2>
-        <p>{% if lang == 'en' %}I'm José Francisco González Amarillo. At DYPAI I built React interfaces and Python APIs. Today I bring that experience to <strong>AI-assisted software engineering</strong>.{% else %}Soy José Francisco González Amarillo. En DYPAI desarrollé interfaces con React y APIs con Python. Hoy aplico esa experiencia a la <strong>ingeniería de software asistida por IA</strong>.{% endif %}</p>
+        <p>{% if lang == 'en' %}I'm José Francisco González Amarillo, a Full Stack Developer with over a year of professional experience. I work with JavaScript, TypeScript, React, Next.js and backend technologies, applying AI-assisted software engineering with technical judgment.{% else %}Soy José Francisco González Amarillo, desarrollador Full Stack con más de un año de experiencia profesional. Trabajo con JavaScript, TypeScript, React, Next.js y tecnologías backend, aplicando ingeniería de software asistida por IA con criterio técnico.{% endif %}</p>
         <div class="profile-actions">
             <a class="button button-primary" href="#proyectos">{% if lang == 'en' %}Explore projects{% else %}Explorar proyectos{% endif %} <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="{% if lang == 'en' %}{% static 'CV_Maestro_EN.pdf' %}{% else %}{% static 'CV_Maestro.pdf' %}{% endif %}" download="{% if lang == 'en' %}CV_Maestro_EN.pdf{% else %}CV_Maestro.pdf{% endif %}">{% if lang == 'en' %}Download CV{% else %}Descargar CV{% endif %} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-3-3 3 3 3-3M2 11v3h12v-3"/></svg></a>
@@ -24,11 +24,16 @@
         <figcaption><span>Fig. 01</span><span>Jerez de la Frontera, ES</span></figcaption>
     </figure>
     <div class="profile-index">
+        <span class="availability">{% if lang == 'en' %}Available to start immediately{% else %}Incorporación inmediata{% endif %}</span>
         <span>{% if lang == 'en' %}Based in Jerez, Spain{% else %}Jerez de la Frontera, España{% endif %}</span>
         <span class="profile-tech" aria-label="{% if lang == 'en' %}Selected technologies{% else %}Tecnologías destacadas{% endif %}">
+            <span class="profile-tech-item"><img src="{% static 'images/tecnologias/javascript.svg' %}" width="16" height="16" alt="">JavaScript</span>
             <span class="profile-tech-item"><img src="{% static 'images/tecnologias/typescript.svg' %}" width="16" height="16" alt="">TypeScript</span>
             <span class="profile-tech-item"><img src="{% static 'images/tecnologias/react.svg' %}" width="16" height="16" alt="">React</span>
+            <span class="profile-tech-item"><img src="{% static 'images/tecnologias/angular.svg' %}" width="16" height="16" alt="">Angular</span>
             <span class="profile-tech-item"><img src="{% static 'images/tecnologias/python.svg' %}" width="16" height="16" alt="">Python</span>
+            <span class="profile-tech-item"><img src="{% static 'images/tecnologias/java.svg' %}" width="16" height="16" alt="">Java</span>
+            <span class="profile-tech-item"><img src="{% static 'images/tecnologias/spring.svg' %}" width="16" height="16" alt="">Spring</span>
         </span>
     </div>
 </section>
