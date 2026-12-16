@@ -70,9 +70,22 @@ class PortfolioTests(SimpleTestCase):
             response = self.client.get(path)
             doc = Document(response)
             ids = {values["id"] for _, values in doc.tags if "id" in values}
-            self.assertTrue({"proyectos", "experiencia", "contacto", "sobre-mi", "conocimientos-timeline",
-                             "main-content", "presentacion"} <= ids)
+            self.assertTrue({"proyectos", "experiencia", "archivo", "contacto", "sobre-mi", "formacion",
+                             "conocimientos-timeline", "main-content", "presentacion"} <= ids)
+            self.assertTrue(doc.matching("a", href=path + "#formacion"))
+            section_positions = {
+                attrs["id"]: index for index, (tag, attrs) in enumerate(doc.tags)
+                if tag == "section" and attrs.get("id")
+            }
+            self.assertEqual(
+                sorted(section_positions, key=section_positions.get),
+                ["presentacion", "proyectos", "experiencia", "archivo", "conocimientos-timeline",
+                 "sobre-mi", "contacto"],
+            )
             self.assertTrue(doc.matching("a", href=CASES[lang]))
+            content = response.content.decode()
+            self.assertIn("Python and Django FullStack Developer Bootcamp · Udemy, 2024", content)
+            self.assertIn("The Complete Python Pro Bootcamp · Udemy, 2024", content)
             cv = "CV_Maestro_EN.pdf" if lang == "en" else "CV_Maestro.pdf"
             self.assertTrue(doc.matching("a", href="/static/" + cv))
             with Path(finders.find(cv)).open("rb") as pdf:
