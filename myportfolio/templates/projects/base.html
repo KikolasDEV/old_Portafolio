@@ -19,7 +19,7 @@
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="{% if lang == 'en' %}en_GB{% else %}es_ES{% endif %}">
-    <meta property="og:title" content="{% if request.path == case_url %}Yellow Airline · {% if lang == 'en' %}Engineering case study{% else %}Caso de ingeniería{% endif %}{% else %}Kiko Amarillo · Full Stack Developer{% endif %} | KikolasDEV">
+    <meta property="og:title" content="{% if request.path == case_url %}Yellow Airline · {% if lang == 'en' %}Engineering case study{% else %}Arquitectura y desarrollo{% endif %}{% else %}Kiko Amarillo · Full Stack Developer{% endif %} | KikolasDEV">
     <meta property="og:description" content="{% if request.path == case_url %}{% if lang == 'en' %}Seat inventory, asynchronous payments and the tests behind a flight booking demo.{% else %}Inventario de asientos, pagos asíncronos y pruebas en una demo de reservas aéreas.{% endif %}{% elif lang == 'en' %}Explore Kiko's work, experience and approach to AI-assisted software engineering.{% else %}Proyectos, experiencia y método de Kiko en ingeniería de software asistida por IA.{% endif %}">
     <meta property="og:image" content="{{ og_image_url }}">
     <meta name="twitter:card" content="summary_large_image">

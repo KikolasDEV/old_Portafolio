@@ -1,6 +1,6 @@
 {% extends "projects/base.html" %}
 {% load static %}
-{% block title %}Yellow Airline — {% if lang == 'en' %}Engineering case study{% else %}Caso de ingeniería{% endif %} | KikolasDEV{% endblock %}
+{% block title %}Yellow Airline — {% if lang == 'en' %}Engineering case study{% else %}Arquitectura y desarrollo{% endif %} | KikolasDEV{% endblock %}
 {% block description %}{% if lang == 'en' %}How Yellow Airline keeps seat inventory and test payments consistent, from flight search to a confirmed booking.{% else %}Cómo Yellow Airline mantiene la coherencia entre asientos y pagos de prueba, desde la búsqueda hasta la reserva confirmada.{% endif %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/case-study.css' %}">{% endblock %}
 {% block content %}
@@ -9,7 +9,7 @@
     <a class="air-back" href="{{ home_url }}#proyectos">← {% if lang == 'en' %}Selected work{% else %}Proyectos seleccionados{% endif %}</a>
     <header class="air-cover">
         <div>
-            <p class="air-label">{% if lang == 'en' %}Personal project · Engineering case study{% else %}Proyecto personal · Caso de ingeniería{% endif %} / 01</p>
+            <p class="air-label">{% if lang == 'en' %}Personal project · Engineering case study{% else %}Proyecto personal · Arquitectura y desarrollo{% endif %} / 01</p>
             <h1>Yellow Airline<span>.</span></h1>
             <p class="air-intro">{% if lang == 'en' %}Two travellers choose the same seat. Who gets the booking?{% else %}Dos viajeros eligen el mismo asiento. ¿Quién se queda con la reserva?{% endif %}</p>
             <p>{% if lang == 'en' %}I built a flight booking demo around that question. A traveller can pick a flight, choose seats and download a PDF with a QR code once the server confirms the test payment.{% else %}Desarrollé una demo de reserva de vuelos en torno a esa pregunta. El viajero puede elegir un vuelo, seleccionar asientos y descargar un PDF con QR cuando el servidor confirma el pago de prueba.{% endif %}</p>
