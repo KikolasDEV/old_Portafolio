@@ -73,6 +73,7 @@ class PortfolioTests(SimpleTestCase):
             self.assertTrue({"proyectos", "experiencia", "archivo", "contacto", "sobre-mi", "formacion",
                              "conocimientos-timeline", "main-content", "presentacion"} <= ids)
             self.assertTrue(doc.matching("a", href=path + "#formacion"))
+            self.assertTrue(doc.matching("a", href=path + "#conocimientos-timeline"))
             section_positions = {
                 attrs["id"]: index for index, (tag, attrs) in enumerate(doc.tags)
                 if tag == "section" and attrs.get("id")
@@ -84,6 +85,8 @@ class PortfolioTests(SimpleTestCase):
             )
             self.assertTrue(doc.matching("a", href=CASES[lang]))
             content = response.content.decode()
+            skills_label = "Skills" if lang == "en" else "Competencias"
+            self.assertIn(f">{skills_label}</a>", content)
             self.assertIn("Python and Django FullStack Developer Bootcamp · Udemy, 2024", content)
             self.assertIn("The Complete Python Pro Bootcamp · Udemy, 2024", content)
             cv = "CV_Maestro_EN.pdf" if lang == "en" else "CV_Maestro.pdf"
